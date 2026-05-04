@@ -104,7 +104,8 @@ Deployed using **Railway**
 
 ## 👨‍💻 Author
 
-**Nikhil**
+**Nikhil Dusa**
+**6304036054**
 Aspiring Full Stack Developer
 
 ---

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-3">Tasks</h3>
+
+{% if current_user.role == 'Admin' %}
+<a href="/create_task" class="btn btn-dark mb-3">+ New Task</a>
+{% endif %}
+
+<table class="table bg-white shadow-sm">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Priority</th>
+    <th>Assigned</th>
+    <th>Project</th>
+    <th>Deadline</th>
+    <th>Action</th>
+</tr>
+
+{% for t in tasks %}
+<tr>
+    <td>{{ t.title }}</td>
+
+    <td>
+        {% if t.status == 'Done' %}
+            <span class="badge bg-success">Done</span>
+        {% elif t.status == 'In Progress' %}
+            <span class="badge bg-primary">In Progress</span>
+        {% else %}
+            <span class="badge bg-secondary">Pending</span>
+        {% endif %}
+    </td>
+
+    <td>
+        {% if t.priority == 'High' %}
+            <span class="badge bg-danger">High</span>
+        {% elif t.priority == 'Medium' %}
+            <span class="badge bg-warning text-dark">Medium</span>
+        {% else %}
+            <span class="badge bg-success">Low</span>
+        {% endif %}
+    </td>
+
+    <td>{{ t.assignee.name if t.assignee else 'Unknown' }}</td>
+    <td>{{ t.project.name if t.project else 'No project' }}</td>
+
+    <td>
+        {{ t.deadline.strftime('%Y-%m-%d') if t.deadline else 'No deadline' }}
+    </td>
+
+    <td>
+        <a href="/update_task_page/{{ t.id }}" class="btn btn-sm btn-primary">Edit</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3 class="mb-3">Update Task</h3>
+
+<div class="card p-4 shadow-sm">
+
+    <h5>{{ task.title }}</h5>
+    <p class="text-muted">{{ task.description }}</p>
+
+    <form method="POST">
+
+        <!-- Status -->
+        <label class="form-label">Status</label>
+        <select class="form-control mb-3" name="status">
+            <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+            <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Done" {% if task.status == 'Done' %}selected{% endif %}>Done</option>
+        </select>
+
+        <!-- Priority -->
+        <label class="form-label">Priority</label>
+        <input class="form-control mb-3" value="{{ task.priority }}" disabled>
+
+        <!-- Deadline -->
+        <label class="form-label">Deadline</label>
+        <input class="form-control mb-3"
+               value="{{ task.deadline.strftime('%Y-%m-%d') if task.deadline else 'No deadline' }}"
+               disabled>
+
+        <button class="btn btn-dark">Update Task</button>
+        <a href="/tasks" class="btn btn-secondary">Back</a>
+
+    </form>
+
+</div>
+
+{% endblock %}

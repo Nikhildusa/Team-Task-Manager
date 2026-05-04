@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Create Task</h3>
+
+<form method="POST">
+
+<input class="form-control mb-2" name="title" placeholder="Title" required>
+<textarea class="form-control mb-2" name="description" placeholder="Description"></textarea>
+
+<select class="form-control mb-2" name="priority">
+    <option>High</option>
+    <option>Medium</option>
+    <option>Low</option>
+</select>
+
+<input class="form-control mb-2" type="date" name="deadline">
+
+<select class="form-control mb-2" name="assigned_to">
+    {% for u in users %}
+    <option value="{{ u.id }}">{{ u.name }}</option>
+    {% endfor %}
+</select>
+
+<select class="form-control mb-3" name="project_id">
+    {% for p in projects %}
+    <option value="{{ p.id }}">{{ p.name }}</option>
+    {% endfor %}
+</select>
+
+<button class="btn btn-dark">Create</button>
+
+</form>
+
+{% endblock %}

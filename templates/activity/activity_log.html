@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Activity Log</h3>
+
+<ul class="list-group">
+{% for log in logs %}
+<li class="list-group-item">
+    {{ log.message }} <br>
+    <small class="text-muted">{{ log.timestamp }}</small>
+</li>
+{% endfor %}
+</ul>
+
+{% endblock %}

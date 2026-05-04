@@ -83,7 +83,7 @@ http://127.0.0.1:5000
 ## 📦 Deployment
 
 Deployed using **Railway**
-👉 Live URL: 
+👉 Live URL: web-production-d473b5.up.railway.app
 
 ---
 
